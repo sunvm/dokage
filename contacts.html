@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — DOKAGE</title>
+  <meta name="description" content="Связаться с DOKAGE: e-mail поддержки, Telegram, VK, форма обратной связи и вопросы по заказам.">
+  <meta name="theme-color" content="#141417">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="contacts">
+  <main id="main">
+    <div class="content-page">
+      <div class="container">
+
+        <header class="content-head">
+          <div class="content-head__label"><span class="mono">/ Контакты</span></div>
+          <div class="content-head__title"><h1 class="h1">Контакты</h1></div>
+          <p class="content-head__lead">Вопрос по размеру, заказу или сотрудничеству — напишите. Отвечаем в будни с 10:00 до 19:00 по московскому времени, обычно в течение нескольких часов.</p>
+        </header>
+
+        <div class="contacts-layout">
+
+          <div class="contacts-info">
+            <div class="contact-group">
+              <h3>Поддержка и заказы</h3>
+              <a class="contact-mail" href="mailto:support@dokage.ru">support@dokage.ru</a>
+              <p class="contact-note">Укажите номер заказа в теме письма — так мы ответим быстрее.</p>
+            </div>
+
+            <div class="contact-group">
+              <h3>Общие вопросы и сотрудничество</h3>
+              <a class="contact-mail" href="mailto:hello@dokage.ru">hello@dokage.ru</a>
+            </div>
+
+            <div class="contact-group">
+              <h3>Мессенджеры и соцсети</h3>
+              <div class="contact-list">
+                <a href="https://t.me/dokage" target="_blank" rel="noopener">Telegram <span>@dokage</span></a>
+                <a href="https://vk.com/dokage" target="_blank" rel="noopener">VK <span>vk.com/dokage</span></a>
+                <a href="tel:+74950000000">Телефон <span>+7 (495) 000-00-00</span></a>
+              </div>
+            </div>
+
+            <div class="contact-group">
+              <h3>Реквизиты</h3>
+              <div class="contact-list">
+                <a href="mailto:hello@dokage.ru">ИП [ФИО] <span>ИНН [ИНН]</span></a>
+                <div class="contact-note" style="padding:10px 0">Юридический адрес и ОГРНИП указываются в договоре и чеке. Реквизиты заполняются при запуске продаж.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contacts-form" id="feedback">
+            <h2>Написать нам</h2>
+            <p>Форма обратной связи. Поля со звёздочкой обязательны.</p>
+            <form id="contactForm" novalidate>
+              <div class="field">
+                <label class="field__label" for="cName">Имя <span class="req">*</span></label>
+                <input class="input" id="cName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required>
+                <span class="field__error">Укажите имя</span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="cEmail">E-mail <span class="req">*</span></label>
+                <input class="input" id="cEmail" name="email" type="email" autocomplete="email" placeholder="name@mail.ru" required>
+                <span class="field__error">Проверьте адрес электронной почты</span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="cOrder">Номер заказа</label>
+                <input class="input" id="cOrder" name="order" type="text" placeholder="DK-260101-1001 — если есть">
+              </div>
+              <div class="field">
+                <label class="field__label" for="cTopic">Тема</label>
+                <select class="select" id="cTopic" name="topic">
+                  <option>Вопрос по заказу</option>
+                  <option>Размер и посадка</option>
+                  <option>Возврат или обмен</option>
+                  <option>Сотрудничество</option>
+                  <option>Другое</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="cMessage">Сообщение <span class="req">*</span></label>
+                <textarea class="textarea" id="cMessage" name="message" rows="4" placeholder="Опишите вопрос" required></textarea>
+                <span class="field__error">Напишите сообщение</span>
+              </div>
+              <label class="check">
+                <input type="checkbox" id="cConsent" name="consent">
+                <span>Согласен с <a href="privacy.html">политикой конфиденциальности</a> и обработкой персональных данных.</span>
+              </label>
+              <button class="btn btn--full" type="submit">Отправить сообщение
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+              </button>
+              <p class="contact-note" style="margin-top:16px">Это прототип: сообщение не отправляется на сервер. В рабочей версии форма подключается к CRM или почтовому сервису.</p>
+            </form>
+
+            <div id="contactSuccess" hidden>
+              <div class="callout" style="margin-top:0">
+                <div>
+                  <strong>Сообщение отправлено</strong>
+                  <p>Спасибо. Ответим на указанный e-mail в течение рабочего дня. Для срочных вопросов — Telegram.</p>
+                </div>
+                <a class="btn btn--light btn--sm" href="catalog.html">В каталог</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("contactForm");
+      if (!form) return;
+      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function invalid(input, state) {
+        var field = input.closest(".field");
+        if (field) field.classList.toggle("is-invalid", state);
+        return !state;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var nameInput = document.getElementById("cName");
+        var emailInput = document.getElementById("cEmail");
+        var messageInput = document.getElementById("cMessage");
+        var name = nameInput.value.trim();
+        var email = emailInput.value.trim();
+        var message = messageInput.value.trim();
+        var consent = document.getElementById("cConsent");
+        var ok = true;
+
+        ok = invalid(nameInput, name.length < 2) && ok;
+        ok = invalid(emailInput, !emailRe.test(email)) && ok;
+        ok = invalid(messageInput, message.length < 5) && ok;
+        if (!consent.checked) {
+          window.DOKAGE.ui.toast("Нужно согласие на обработку данных", "error");
+          consent.focus();
+          return;
+        }
+        if (!ok) {
+          window.DOKAGE.ui.toast("Проверьте отмеченные поля", "error");
+          return;
+        }
+
+        form.hidden = true;
+        var success = document.getElementById("contactSuccess");
+        success.hidden = false;
+        success.scrollIntoView({ behavior: "smooth", block: "center" });
+        window.DOKAGE.ui.toast("Сообщение отправлено");
+      });
+    })();
+  </script>
+</body>
+</html>

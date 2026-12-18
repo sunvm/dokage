@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" role="img" aria-label="Брюки Straight Pants — технический эскиз">
+  <g fill="#4e5156" stroke="#0b0b0e" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M196 136h208l24 216-6 312h-92l-30-288-30 288h-92l-6-312Z"/>
+    <path d="M196 178h208" fill="none" stroke="rgba(0,0,0,0.4)" stroke-width="2"/>
+    <path d="M284 178c0 34 8 58 16 70M316 178c0 34-8 58-16 70" fill="none" stroke="rgba(0,0,0,0.4)" stroke-width="2"/>
+    <path d="M200 192l10 96M400 192l-10 96M212 430h72M316 430h72M204 630h88M396 630h-88" fill="none" stroke="rgba(0,0,0,0.26)" stroke-width="1.1" stroke-dasharray="4 5"/>
+  </g>
+  <g fill="none" stroke="rgba(0,0,0,0.32)" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M172 700h256" opacity="0"/>
+  </g>
+  <g transform="translate(258 250) scale(0.042)" fill="#141417" opacity="0.92">
+    <path d="M88.77 211.97L71.82 151.93C70.16 146.1 65.77 141.42 60.04 139.39L40.48 132.47C25.37 127.14 11 141.98 16.82 156.9L42.93 223.87C45.71 231.04 52.63 235.77 60.34 235.77L70.77 235.77C83.18 235.77 92.16 223.91 88.77 211.97ZM60.34 2.01C52.63 2.01 45.71 6.73 42.93 13.91L2 118.89L60.04 98.39C65.77 96.35 70.16 91.68 71.82 85.83L95.5 2.01L60.34 2.01ZM107.44 25.8L124.39 85.83C126.05 91.67 130.44 96.35 136.17 98.38L155.73 105.3C170.84 110.63 185.21 95.79 179.39 80.87L153.28 13.9C150.5 6.73 143.58 2 135.87 2L125.44 2C113.03 2 104.05 13.85 107.44 25.8ZM135.87 235.76C143.58 235.76 150.5 231.04 153.28 223.86L194.21 118.88L136.17 139.38C130.44 141.42 126.05 146.09 124.39 151.94L100.71 235.76L135.87 235.76Z"/>
+  </g>
+  <g font-family="'Source Code Pro', ui-monospace, monospace" fill="#6d6f72" font-size="10.5" letter-spacing="2.4">
+    <text x="40" y="716">DOKAGE</text>
+    <text x="560" y="716" text-anchor="end">/ 06</text>
+  </g>
+</svg>

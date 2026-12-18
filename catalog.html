@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — DOKAGE</title>
+  <meta name="description" content="Каталог DOKAGE: футболки, худи, лонгсливы, шорты, брюки и майки. Размеры S–XXL, фильтр по размеру и коллекции, доставка по России.">
+  <meta name="theme-color" content="#141417">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="catalog">
+  <main id="main">
+
+    <section class="page-hero" aria-labelledby="catalogTitle">
+      <img class="page-hero__sign" src="assets/brand/sign-white.svg" alt="" aria-hidden="true" loading="lazy">
+      <div class="container">
+        <div class="page-hero__grid">
+          <div class="page-hero__kicker">
+            <span class="mono" style="color:rgba(255,255,255,.45)">/ Каталог — 2026</span>
+          </div>
+          <div class="page-hero__title">
+            <h1 class="display" id="catalogTitle">Каталог</h1>
+          </div>
+          <div class="page-hero__meta">
+            <span id="heroCount">08 позиций</span>
+            <span>Drop 01 / Core</span>
+            <span>Размеры S — XXL</span>
+            <span>Доставка по России</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="catalog-toolbar">
+      <div class="container catalog-toolbar__inner" id="catalogToolbar"></div>
+    </div>
+
+    <section class="catalog-main" aria-label="Товары">
+      <div class="container">
+        <div class="catalog-count" id="catalogCount" aria-live="polite"></div>
+        <div class="catalog-grid-wrap">
+          <div class="product-grid" id="catalogGrid"></div>
+        </div>
+        <div class="catalog-note">
+          <p>Не уверены с размером — посмотрите <a href="delivery.html#sizes">размерную сетку</a> или напишите в <a href="contacts.html">поддержку</a>. Обмен и возврат — 14 дней с момента получения.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>
