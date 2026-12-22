@@ -353,7 +353,7 @@
           consent.focus();
           return;
         }
-        S.subscribe();
+        S.subscribe(value);
         var wrap = form.closest("[data-newsletter-wrap]") || form.parentElement;
         var success = wrap.querySelector("[data-newsletter-success]");
         if (success) {

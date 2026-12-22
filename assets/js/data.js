@@ -224,6 +224,42 @@
     }
   ];
 
+  var sampleProducts = [
+    {
+      id: "sample-hoodie-01", name: "Sample Hoodie 01", color: "Black", category: "Худи", categorySlug: "hoodies", collection: "SAMPLE", collectionSlug: "sample", price: 7990, oldPrice: null, badge: "SAMPLE", drawing: "assets/img/products/samples/hoodie-sample-01.png",
+      images: [{ src: "assets/img/products/samples/hoodie-sample-01.png", alt: "Чёрное худи Sample Hoodie 01, вид спереди и сзади", type: "photo" }], stock: { S: 3, M: 5, L: 5, XL: 3, XXL: 1 }, short: "Демонстрационная модель худи из новой съёмки.", description: "Демонстрационная карточка для предварительного просмотра новой модели.", composition: "Уточняется", fit: "Oversize", care: "Уточняется", made: "Россия"
+    },
+    {
+      id: "sample-hoodie-02", name: "Sample Hoodie 02", color: "Black", category: "Худи", categorySlug: "hoodies", collection: "SAMPLE", collectionSlug: "sample", price: 7990, oldPrice: null, badge: "SAMPLE", drawing: "assets/img/products/samples/hoodie-sample-02.png",
+      images: [{ src: "assets/img/products/samples/hoodie-sample-02.png", alt: "Чёрное худи Sample Hoodie 02, вид спереди и сзади", type: "photo" }], stock: { S: 3, M: 5, L: 5, XL: 3, XXL: 1 }, short: "Демонстрационная модель худи из новой съёмки.", description: "Демонстрационная карточка для предварительного просмотра новой модели.", composition: "Уточняется", fit: "Oversize", care: "Уточняется", made: "Россия"
+    },
+    {
+      id: "sample-hoodie-03", name: "Sample Hoodie 03", color: "Black", category: "Худи", categorySlug: "hoodies", collection: "SAMPLE", collectionSlug: "sample", price: 7990, oldPrice: null, badge: "SAMPLE", drawing: "assets/img/products/samples/hoodie-sample-03.png",
+      images: [{ src: "assets/img/products/samples/hoodie-sample-03.png", alt: "Чёрное худи Sample Hoodie 03, вид спереди и сзади", type: "photo" }], stock: { S: 3, M: 5, L: 5, XL: 3, XXL: 1 }, short: "Демонстрационная модель худи из новой съёмки.", description: "Демонстрационная карточка для предварительного просмотра новой модели.", composition: "Уточняется", fit: "Oversize", care: "Уточняется", made: "Россия"
+    },
+    {
+      id: "sample-tee-01", name: "Sample Tee 01", color: "Black", category: "Футболки", categorySlug: "tees", collection: "SAMPLE", collectionSlug: "sample", price: 3990, oldPrice: null, badge: "SAMPLE", drawing: "assets/img/products/samples/tee-sample-01.png",
+      images: [{ src: "assets/img/products/samples/tee-sample-01.png", alt: "Чёрная футболка Sample Tee 01, вид спереди и сзади", type: "photo" }], stock: { S: 4, M: 6, L: 6, XL: 4, XXL: 2 }, short: "Демонстрационная модель футболки из новой съёмки.", description: "Демонстрационная карточка для предварительного просмотра новой модели.", composition: "Уточняется", fit: "Oversize", care: "Уточняется", made: "Россия"
+    },
+    {
+      id: "sample-tee-02", name: "Sample Tee 02", color: "Black", category: "Футболки", categorySlug: "tees", collection: "SAMPLE", collectionSlug: "sample", price: 3990, oldPrice: null, badge: "SAMPLE", drawing: "assets/img/products/samples/tee-sample-02.png",
+      images: [{ src: "assets/img/products/samples/tee-sample-02.png", alt: "Чёрная футболка Sample Tee 02, вид спереди и сзади", type: "photo" }], stock: { S: 4, M: 6, L: 6, XL: 4, XXL: 2 }, short: "Демонстрационная модель футболки из новой съёмки.", description: "Демонстрационная карточка для предварительного просмотра новой модели.", composition: "Уточняется", fit: "Oversize", care: "Уточняется", made: "Россия"
+    },
+    {
+      id: "sample-tee-03", name: "Sample Tee 03", color: "Black", category: "Футболки", categorySlug: "tees", collection: "SAMPLE", collectionSlug: "sample", price: 3990, oldPrice: null, badge: "SAMPLE", drawing: "assets/img/products/samples/tee-sample-03.png",
+      images: [{ src: "assets/img/products/samples/tee-sample-03.png", alt: "Чёрная футболка Sample Tee 03, вид спереди и сзади", type: "photo" }], stock: { S: 4, M: 6, L: 6, XL: 4, XXL: 2 }, short: "Демонстрационная модель футболки из новой съёмки.", description: "Демонстрационная карточка для предварительного просмотра новой модели.", composition: "Уточняется", fit: "Oversize", care: "Уточняется", made: "Россия"
+    },
+    {
+      id: "sample-tee-04", name: "Sample Tee 04", color: "Black", category: "Футболки", categorySlug: "tees", collection: "SAMPLE", collectionSlug: "sample", price: 3990, oldPrice: null, badge: "SAMPLE", drawing: "assets/img/products/samples/tee-sample-04.png",
+      images: [{ src: "assets/img/products/samples/tee-sample-04.png", alt: "Чёрная футболка Sample Tee 04, вид спереди и сзади", type: "photo" }], stock: { S: 4, M: 6, L: 6, XL: 4, XXL: 2 }, short: "Демонстрационная модель футболки из новой съёмки.", description: "Демонстрационная карточка для предварительного просмотра новой модели.", composition: "Уточняется", fit: "Oversize", care: "Уточняется", made: "Россия"
+    },
+    {
+      id: "sample-tee-05", name: "Sample Tee 05", color: "Black", category: "Футболки", categorySlug: "tees", collection: "SAMPLE", collectionSlug: "sample", price: 3990, oldPrice: null, badge: "SAMPLE", drawing: "assets/img/products/samples/tee-sample-05.png",
+      images: [{ src: "assets/img/products/samples/tee-sample-05.png", alt: "Чёрная футболка Sample Tee 05, вид спереди и сзади", type: "photo" }], stock: { S: 4, M: 6, L: 6, XL: 4, XXL: 2 }, short: "Демонстрационная модель футболки из новой съёмки.", description: "Демонстрационная карточка для предварительного просмотра новой модели.", composition: "Уточняется", fit: "Oversize", care: "Уточняется", made: "Россия"
+    }
+  ];
+  products = products.concat(sampleProducts);
+
   var categories = [
     { slug: "all", name: "Все" },
     { slug: "tees", name: "Футболки" },
@@ -237,7 +273,8 @@
   var collections = [
     { slug: "all", name: "Все коллекции" },
     { slug: "drop-01", name: "Drop 01" },
-    { slug: "core", name: "Core" }
+    { slug: "core", name: "Core" },
+    { slug: "sample", name: "Sample" }
   ];
 
   var deliveryMethods = [
@@ -297,6 +334,17 @@
   };
 
   window.DOKAGE = window.DOKAGE || {};
+  var catalogOverride = null;
+  try { catalogOverride = JSON.parse(window.localStorage.getItem("dokage.catalog.v1")); } catch (e) { catalogOverride = null; }
+  if (catalogOverride && Array.isArray(catalogOverride.products)) {
+    var currentSamples = sampleProducts.filter(function (sample) {
+      return !catalogOverride.products.some(function (stored) { return stored.id === sample.id; });
+    });
+    products = catalogOverride.products.concat(currentSamples);
+    if (Array.isArray(catalogOverride.categories)) categories = catalogOverride.categories;
+    if (Array.isArray(catalogOverride.collections)) collections = catalogOverride.collections;
+  }
+
   window.DOKAGE.data = {
     sizes: sizes,
     products: products,

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка — DOKAGE</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="admin">
+  <main class="admin-page">
+    <div class="container">
+      <div class="admin-topbar">
+        <a href="index.html" class="admin-brand"><img src="assets/brand/logotype-black.svg" alt="DOKAGE"></a>
+        <span class="mono muted">/ Панель управления</span>
+        <a class="link" href="index.html">Открыть сайт →</a>
+      </div>
+      <header class="admin-head">
+        <div><div class="mono muted">DOKAGE / ADMIN</div><h1 class="h1">Управление</h1></div>
+        <button class="btn" id="exportCatalog">Скачать каталог</button>
+      </header>
+      <div class="admin-tabs" role="tablist">
+        <button class="admin-tab is-active" data-tab="overview">Обзор</button>
+        <button class="admin-tab" data-tab="products">Товары</button>
+        <button class="admin-tab" data-tab="orders">Заказы</button>
+        <button class="admin-tab" data-tab="mailing">Рассылки</button>
+      </div>
+      <section class="admin-section is-active" data-panel="overview" id="overviewPanel"></section>
+      <section class="admin-section" data-panel="products">
+        <div class="admin-section-head"><div><div class="mono muted">/ Каталог</div><h2 class="h3">Товары и остатки</h2></div><button class="btn" id="newProduct">Добавить товар</button></div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Товар</th><th>Категория</th><th>Цена</th><th>Остатки S / M / L / XL / XXL</th><th></th></tr></thead><tbody id="productsTable"></tbody></table></div>
+      </section>
+      <section class="admin-section" data-panel="orders">
+        <div class="admin-section-head"><div><div class="mono muted">/ Продажи</div><h2 class="h3">Заказы</h2></div></div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Номер</th><th>Дата</th><th>Покупатель</th><th>Сумма</th><th>Статус</th><th></th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+      </section>
+      <section class="admin-section" data-panel="mailing">
+        <div class="admin-section-head"><div><div class="mono muted">/ Коммуникации</div><h2 class="h3">Рассылки</h2></div><button class="btn btn--ghost" id="exportSubscribers">Скачать базу CSV</button></div>
+        <div class="mailing-layout"><form class="admin-card" id="mailingForm"><label class="field__label" for="mailSubject">Тема письма</label><input class="input" id="mailSubject" required placeholder="Новый дроп DOKAGE"><label class="field__label" for="mailText">Текст письма</label><textarea class="textarea" id="mailText" rows="8" required placeholder="Текст сообщения"></textarea><button class="btn" type="submit">Подготовить рассылку</button><p class="admin-note">Сейчас открывается письмо в почтовом клиенте. Для массовой отправки подключим API Unisender, SendPulse или другой сервис после появления backend.</p></form><div class="admin-card"><div class="mono muted">ПОДПИСЧИКИ</div><div class="admin-big" id="subscriberCount">0</div><p class="admin-note">Адреса сохраняются после согласия в форме подписки. Данные в localStorage видны только в этом браузере.</p><div id="subscriberList"></div></div></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="productDialog" class="admin-dialog"><form method="dialog" id="productForm"><div class="admin-section-head"><h2 class="h3" id="productDialogTitle">Новый товар</h2><button class="admin-close" value="cancel" aria-label="Закрыть">×</button></div><input type="hidden" id="productOriginalId"><div class="form-grid"><div class="field"><label class="field__label">Название</label><input class="input" id="productName" required></div><div class="field"><label class="field__label">ID (латиница)</label><input class="input" id="productId" required pattern="[a-z0-9-]+"></div><div class="field"><label class="field__label">Категория</label><input class="input" id="productCategory" required placeholder="Футболки"></div><div class="field"><label class="field__label">Категория ID</label><input class="input" id="productCategorySlug" required placeholder="tees"></div><div class="field"><label class="field__label">Коллекция</label><input class="input" id="productCollection" required placeholder="CORE"></div><div class="field"><label class="field__label">Коллекция ID</label><input class="input" id="productCollectionSlug" required placeholder="core"></div><div class="field"><label class="field__label">Цена, ₽</label><input class="input" id="productPrice" type="number" min="0" required></div><div class="field"><label class="field__label">Старая цена, ₽</label><input class="input" id="productOldPrice" type="number" min="0"></div></div><div class="admin-stock"><div class="field"><label class="field__label">Эскиз / фото URL</label><input class="input" id="productDrawing" value="assets/img/products/tee-black.svg" required></div><div class="field"><label class="field__label">Остатки по размерам</label><div class="stock-grid" id="stockFields"></div></div></div><div class="field"><label class="field__label">Короткое описание</label><textarea class="textarea" id="productShort" rows="3"></textarea></div><div class="admin-dialog-actions"><button class="btn btn--ghost" value="cancel">Отмена</button><button class="btn" value="default">Сохранить</button></div></form></dialog>
+  <script src="assets/js/data.js"></script><script src="assets/js/core.js"></script><script src="assets/js/admin.js"></script>
+</body>
+</html>

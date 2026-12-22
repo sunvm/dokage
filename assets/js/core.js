@@ -10,7 +10,24 @@
   var ORDER_KEY = "dokage.orders.v1";
   var DRAFT_KEY = "dokage.checkout.v1";
   var SUB_KEY = "dokage.subscribed.v1";
+  var SUBSCRIBERS_KEY = "dokage.subscribers.v1";
   var ORDER_COUNTER = "dokage.orderCounter.v1";
+
+  function getSubscribers() {
+    var subscribers = read(SUBSCRIBERS_KEY, []);
+    return Array.isArray(subscribers) ? subscribers : [];
+  }
+
+  function addSubscriber(email) {
+    var normalized = String(email || "").trim().toLowerCase();
+    if (!normalized) return false;
+    var subscribers = getSubscribers();
+    if (!subscribers.some(function (item) { return item.email === normalized; })) {
+      subscribers.unshift({ email: normalized, createdAt: new Date().toISOString(), status: "active" });
+      write(SUBSCRIBERS_KEY, subscribers);
+    }
+    return true;
+  }
 
   function safeParse(raw, fallback) {
     try {
@@ -307,8 +324,9 @@
     return read(SUB_KEY, false) === true;
   }
 
-  function subscribe() {
+  function subscribe(email) {
     write(SUB_KEY, true);
+    if (email) addSubscriber(email);
   }
 
   window.DOKAGE.store = {
@@ -338,6 +356,8 @@
     getDraft: getDraft,
     param: param,
     isSubscribed: isSubscribed,
-    subscribe: subscribe
+    subscribe: subscribe,
+    getSubscribers: getSubscribers,
+    addSubscriber: addSubscriber
   };
 })();
