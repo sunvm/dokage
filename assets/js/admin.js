@@ -14,6 +14,24 @@
   function date(value) { return new Date(value).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" }); }
   function status(status) { return '<span class="admin-status admin-status--' + (statusClass[status] || "pending") + '">' + esc(statusNames[status] || status) + "</span>"; }
   function totalStock(p) { return D.sizes.reduce(function (sum, size) { return sum + (Number(p.stock[size]) || 0); }, 0); }
+  function fillProductChoices(product) {
+    var category = document.getElementById("productCategory");
+    var collection = document.getElementById("productCollection");
+    var categories = D.categories.filter(function (item) { return item.slug !== "all"; }).slice();
+    var collections = D.collections.filter(function (item) { return item.slug !== "all"; }).slice();
+    if (product.categorySlug && !categories.some(function (item) { return item.slug === product.categorySlug; })) categories.push({ slug: product.categorySlug, name: product.category || "Другая категория" });
+    if (product.collectionSlug && !collections.some(function (item) { return item.slug === product.collectionSlug; })) collections.push({ slug: product.collectionSlug, name: product.collection || "Другая коллекция" });
+    category.innerHTML = categories.map(function (item) { return '<option value="' + esc(item.slug) + '">' + esc(item.name) + '</option>'; }).join("");
+    collection.innerHTML = collections.map(function (item) { return '<option value="' + esc(item.slug) + '">' + esc(item.name) + '</option>'; }).join("");
+  }
+  function createProductId(name) {
+    var transliteration = { а:"a", б:"b", в:"v", г:"g", д:"d", е:"e", ё:"e", ж:"zh", з:"z", и:"i", й:"y", к:"k", л:"l", м:"m", н:"n", о:"o", п:"p", р:"r", с:"s", т:"t", у:"u", ф:"f", х:"h", ц:"ts", ч:"ch", ш:"sh", щ:"sch", ъ:"", ы:"y", ь:"", э:"e", ю:"yu", я:"ya" };
+    var slug = String(name || "").toLowerCase().split("").map(function (char) { return transliteration[char] !== undefined ? transliteration[char] : char; }).join("").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    var base = slug || "product";
+    var candidate = base, suffix = 2;
+    while (D.products.some(function (item) { return item.id === candidate; })) candidate = base + "-" + suffix++;
+    return candidate;
+  }
   function productPreview(p) {
     var image = p.images && p.images.length ? p.images[0].src : p.drawing;
     return '<img class="admin-product-thumb" src="' + esc(image || "") + '" alt="">';
@@ -41,12 +59,20 @@
     selectedProduct = id ? D.products.filter(function (p) { return p.id === id; })[0] : null;
     var p = selectedProduct || { id: "", name: "", category: "", categorySlug: "", collection: "CORE", collectionSlug: "core", price: 0, oldPrice: null, drawing: "assets/img/products/tee-black.svg", short: "", stock: {} };
     document.getElementById("productDialogTitle").textContent = selectedProduct ? "Редактировать товар" : "Новый товар";
-    ["Id", "Name", "Category", "CategorySlug", "Collection", "CollectionSlug", "Price", "OldPrice", "Drawing", "Short"].forEach(function (key) { var el = document.getElementById("product" + key); if (el) el.value = p[key.charAt(0).toLowerCase() + key.slice(1)] == null ? "" : p[key.charAt(0).toLowerCase() + key.slice(1)]; });
+    fillProductChoices(p);
+    ["Name", "Price", "OldPrice", "Drawing", "Short"].forEach(function (key) { var el = document.getElementById("product" + key); if (el) el.value = p[key.charAt(0).toLowerCase() + key.slice(1)] == null ? "" : p[key.charAt(0).toLowerCase() + key.slice(1)]; });
+    document.getElementById("productCategory").value = p.categorySlug || "tees";
+    document.getElementById("productCollection").value = p.collectionSlug || "core";
+    document.getElementById("productId").value = selectedProduct ? selectedProduct.id : "";
+    document.getElementById("productCategorySlug").value = p.categorySlug || "tees";
+    document.getElementById("productCollectionSlug").value = p.collectionSlug || "core";
     document.getElementById("productOriginalId").value = selectedProduct ? selectedProduct.id : "";
     document.getElementById("stockFields").innerHTML = D.sizes.map(function (size) { return '<label>' + size + '<input class="input" data-stock="' + size + '" type="number" min="0" value="' + (Number(p.stock[size]) || 0) + '"></label>'; }).join("");
     dialog.showModal();
   }
-  form.addEventListener("submit", function (event) { event.preventDefault(); var originalId = document.getElementById("productOriginalId").value, p = selectedProduct || { images: [], badge: null, color: "Black", description: "", composition: "", fit: "", care: "", made: "Россия" }; p.id = document.getElementById("productId").value.trim(); p.name = document.getElementById("productName").value.trim(); p.category = document.getElementById("productCategory").value.trim(); p.categorySlug = document.getElementById("productCategorySlug").value.trim(); p.collection = document.getElementById("productCollection").value.trim(); p.collectionSlug = document.getElementById("productCollectionSlug").value.trim(); p.price = Number(document.getElementById("productPrice").value) || 0; p.oldPrice = Number(document.getElementById("productOldPrice").value) || null; p.drawing = document.getElementById("productDrawing").value.trim(); p.short = document.getElementById("productShort").value.trim(); p.stock = {}; D.sizes.forEach(function (size) { p.stock[size] = Number(form.querySelector('[data-stock="' + size + '"]').value) || 0; }); p.images = p.images && p.images.length ? p.images : [{ src: p.drawing, alt: p.name, type: "art" }]; if (!originalId) D.products.push(p); saveCatalog(); dialog.close(); renderAll(); });
+  form.addEventListener("submit", function (event) { event.preventDefault(); var originalId = document.getElementById("productOriginalId").value, p = selectedProduct || { images: [], badge: null, color: "Black", description: "", composition: "", fit: "", care: "", made: "Россия" }; p.name = document.getElementById("productName").value.trim(); p.id = originalId || createProductId(p.name); var categoryChoice = D.categories.filter(function (item) { return item.slug === document.getElementById("productCategory").value; })[0]; var collectionChoice = D.collections.filter(function (item) { return item.slug === document.getElementById("productCollection").value; })[0]; p.category = categoryChoice ? categoryChoice.name : ""; p.categorySlug = categoryChoice ? categoryChoice.slug : ""; p.collection = collectionChoice ? collectionChoice.name : ""; p.collectionSlug = collectionChoice ? collectionChoice.slug : ""; p.price = Number(document.getElementById("productPrice").value) || 0; p.oldPrice = Number(document.getElementById("productOldPrice").value) || null; p.drawing = document.getElementById("productDrawing").value.trim(); p.short = document.getElementById("productShort").value.trim(); p.stock = {}; D.sizes.forEach(function (size) { p.stock[size] = Number(form.querySelector('[data-stock="' + size + '"]').value) || 0; }); p.images = p.images && p.images.length ? p.images : [{ src: p.drawing, alt: p.name, type: "art" }]; if (!originalId) D.products.push(p); saveCatalog(); dialog.close(); renderAll(); });
+  document.getElementById("productCategory").addEventListener("change", function () { document.getElementById("productCategorySlug").value = this.value; });
+  document.getElementById("productCollection").addEventListener("change", function () { document.getElementById("productCollectionSlug").value = this.value; });
   document.getElementById("newProduct").addEventListener("click", function () { openProduct(); });
   document.querySelectorAll("[data-tab]").forEach(function (tab) { tab.addEventListener("click", function () { document.querySelectorAll("[data-tab]").forEach(function (item) { item.classList.toggle("is-active", item === tab); }); document.querySelectorAll("[data-panel]").forEach(function (panel) { panel.classList.toggle("is-active", panel.getAttribute("data-panel") === tab.getAttribute("data-tab")); }); }); });
   document.getElementById("exportCatalog").addEventListener("click", function () { download("dokage-catalog.json", JSON.stringify({ products: D.products, categories: D.categories, collections: D.collections }, null, 2), "application/json"); });
